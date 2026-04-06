@@ -1,0 +1,34 @@
+
+
+generator client {
+  provider = "prisma-client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  plan      Plan     @default(FREE)
+  bankroll  Float    @default(10000)
+  bets      Bet[]
+}
+
+model Bet {
+  id        String   @id @default(uuid())
+  stake     Float
+  profit    Float
+  ev        Float
+  strategy  String
+  status    String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+enum Plan {
+  FREE
+  PRO
+  VIP
+}
